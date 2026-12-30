@@ -1,0 +1,9 @@
+# Copy to uv.toml (ignored by Git) and set your private package index.
+# Do not put credentials here; authenticate with `uv auth login <index-url>`.
+# The real file must not be committed: index URLs can be organization-internal.
+
+[[index]]
+name = "private"
+url = "https://YOUR-PRIVATE-INDEX/simple"
+default = true
+authenticate = "always"

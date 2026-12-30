@@ -1,0 +1,19 @@
+#!/bin/sh
+# Runs Ruff lint and format checks before each commit.
+# Enable once per clone with: make hooks
+
+if command -v uv >/dev/null 2>&1; then
+    UV="uv"
+elif command -v python >/dev/null 2>&1 && python -m uv --version >/dev/null 2>&1; then
+    UV="python -m uv"
+else
+    echo "pre-commit: uv not found. Install uv or bypass with 'git commit --no-verify'." >&2
+    exit 1
+fi
+
+# --no-sync: the hook must never download packages.
+$UV run --no-sync ruff check . || exit 1
+$UV run --no-sync ruff format --check . || {
+    echo "pre-commit: run 'make format' (or '$UV run --no-sync ruff format .') and commit again." >&2
+    exit 1
+}
